@@ -313,10 +313,10 @@ public class UserInterface {
         for (Vehicle vehicle : vehicles) {
 
             System.out.println(YELLOW +
-                    "----------------------------------");
+                    "-----------------------------------");
             System.out.println(vehicle);
             System.out.println(
-                    "----------------------------------"
+                    "-----------------------------------"
                             + RESET);
 
         }

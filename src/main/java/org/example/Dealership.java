@@ -52,7 +52,7 @@ public class Dealership {
 
         return matchingVehicles;
     }
-
+//makeModel
     public List<Vehicle> getVehiclesByMakeModel(String make, String model) {
 
         List<Vehicle> matchingVehicles = new ArrayList<>();
