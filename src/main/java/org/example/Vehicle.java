@@ -20,7 +20,7 @@ double price;
         this.odometer = odometer;
         this.price = price;
     }
-//byvin
+
     public int getVin() {
         return vin;
     }
