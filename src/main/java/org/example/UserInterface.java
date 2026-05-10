@@ -96,7 +96,7 @@ public class UserInterface {
 
         Scanner scanner = new Scanner(System.in);
 
-        System.out.println("Enter color:"); //by color
+        System.out.println("Enter color:");
 
         String color = scanner.nextLine();
 
