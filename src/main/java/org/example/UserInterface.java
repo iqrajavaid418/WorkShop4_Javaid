@@ -99,7 +99,6 @@ public class UserInterface {
         System.out.println("Enter color:");
 
         String color = scanner.nextLine();
-        scanner.nextLine();
 
         List<Vehicle> vehicles =
                 dealership.getVehiclesByColor(color);
