@@ -21,7 +21,7 @@ public class DealershipFileManager {
             while ((line = bufferedReader.readLine()) != null) {
 
                 String[] vehicleInfo = line.split("\\|");
-//vehicleInfo
+
                 Vehicle vehicle = new Vehicle(
                         Integer.parseInt(vehicleInfo[0]),
                         Integer.parseInt(vehicleInfo[1]),
