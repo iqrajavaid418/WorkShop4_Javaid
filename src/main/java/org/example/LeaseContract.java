@@ -30,7 +30,10 @@ public class LeaseContract extends Contract{
     @Override
     public BigDecimal getTotalPrice() {
 
-        BigDecimal price = getVehicleSold().getPrice();
+        BigDecimal price =
+                BigDecimal.valueOf(
+                        getVehicleSold().getPrice()
+                );
 
         expectedEndingValue =
                 price.multiply(BigDecimal.valueOf(0.50));
@@ -40,9 +43,17 @@ public class LeaseContract extends Contract{
 
         return price.add(leaseFee);
     }
-
     @Override
     public BigDecimal getMonthlyPayment() {
-        return BigDecimal.ZERO;
+
+        BigDecimal totalPrice = getTotalPrice();
+
+        return totalPrice.divide(
+                BigDecimal.valueOf(36),
+                2,
+                java.math.RoundingMode.HALF_UP
+        );
     }
+
+
 }

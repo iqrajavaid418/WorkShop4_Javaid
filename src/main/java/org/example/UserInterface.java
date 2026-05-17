@@ -1,5 +1,9 @@
 package org.example;
 
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Scanner;
 
@@ -12,7 +16,8 @@ public class UserInterface {
     public static final String CYAN = "\u001B[36m";
     public static final String YELLOW = "\u001B[33m";
     Dealership dealership;
-    public void display(){
+
+    public void display() {
         init();
         Scanner scanner = new Scanner(System.in);
 
@@ -35,6 +40,9 @@ public class UserInterface {
             System.out.println(CYAN + "7 - Find Vehicles By Mileage" + RESET);
             System.out.println(CYAN + "8 - Add Vehicle" + RESET);
             System.out.println(CYAN + "9 - Remove Vehicle" + RESET);
+            System.out.println(CYAN + "10 - Sell Vehicle" + RESET);
+            System.out.println(CYAN + "11 - Lease Vehicle" + RESET);
+            System.out.println(RED + "12 - Admin" + RESET);
             System.out.println(RED + "99 - Exit" + RESET);
             System.out.println("Enter your choice:");
 
@@ -71,9 +79,16 @@ public class UserInterface {
                 case 9:
                     processRemoveVehicleRequest();
                     break;
+                case 10:
+                    processSalesContractRequest();
+                    break;
 
-
-
+                case 11:
+                    processLeaseContractRequest();
+                    break;
+                case 12:
+                    adminLogin();
+                    break;
 
 
                 case 99:
@@ -87,11 +102,13 @@ public class UserInterface {
 
         }
     }
+
     public void processAllVehiclesRequest() {
 
         displayVehicles(dealership.getAllVehicles());
 
     }
+
     public void processGetByColorRequest() {
 
         Scanner scanner = new Scanner(System.in);
@@ -111,6 +128,7 @@ public class UserInterface {
         scanner.nextLine();
 
     }
+
     public void processGetByTypeRequest() {
 
         Scanner scanner = new Scanner(System.in);
@@ -130,6 +148,7 @@ public class UserInterface {
         scanner.nextLine();
 
     }
+
     public void processGetByMakeModelRequest() {
 
         Scanner scanner = new Scanner(System.in);
@@ -150,6 +169,7 @@ public class UserInterface {
 
         scanner.nextLine();
     }
+
     public void processGetByYearRequest() {
 
         Scanner scanner = new Scanner(System.in);
@@ -221,6 +241,7 @@ public class UserInterface {
         scanner.nextLine();
 
     }
+
     public void processAddVehicleRequest() {
 
         Scanner scanner = new Scanner(System.in);
@@ -275,6 +296,7 @@ public class UserInterface {
                 + RESET);
 
     }
+
     public void processRemoveVehicleRequest() {
 
         Scanner scanner = new Scanner(System.in);
@@ -295,6 +317,7 @@ public class UserInterface {
                 + RESET);
 
     }
+
     public void displayVehicles(List<Vehicle> vehicles) {
 
         if (vehicles.isEmpty()) {
@@ -319,10 +342,147 @@ public class UserInterface {
                             + RESET);
 
         }
+
     }
-    private void init(){
-        DealershipFileManager fileManager=new DealershipFileManager();
-        dealership=fileManager.getDealership();
+
+    public void processSalesContractRequest() {
+
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.println("Enter VIN:");
+
+        int vin = scanner.nextInt();
+        scanner.nextLine();
+
+        Vehicle vehicle =
+                dealership.getVehicleByVin(vin);
+
+        if (vehicle == null) {
+
+            System.out.println("Vehicle not found.");
+            return;
+        }
+
+        System.out.println("Enter date:");
+        String date = scanner.nextLine();
+
+        System.out.println("Enter customer name:");
+        String customerName = scanner.nextLine();
+
+        System.out.println("Enter customer email:");
+        String customerEmail = scanner.nextLine();
+
+        System.out.println("Finance? (true/false)");
+        boolean finance = scanner.nextBoolean();
+
+        SalesContract contract =
+                new SalesContract(
+                        date,
+                        customerName,
+                        customerEmail,
+                        vehicle,
+                        finance
+                );
+
+        ContractFileManager manager =
+                new ContractFileManager();
+
+        manager.saveContract(contract);
+
+        System.out.println("Sales contract saved.");
+    }
+
+    public void processLeaseContractRequest() {
+
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.println("Enter VIN:");
+
+        int vin = scanner.nextInt();
+        scanner.nextLine();
+
+        Vehicle vehicle =
+                dealership.getVehicleByVin(vin);
+
+        if (vehicle == null) {
+
+            System.out.println("Vehicle not found.");
+            return;
+        }
+
+        System.out.println("Enter date:");
+        String date = scanner.nextLine();
+
+        System.out.println("Enter customer name:");
+        String customerName = scanner.nextLine();
+
+        System.out.println("Enter customer email:");
+        String customerEmail = scanner.nextLine();
+
+        LeaseContract contract =
+                new LeaseContract(
+                        date,
+                        customerName,
+                        customerEmail,
+                        vehicle,
+                        BigDecimal.ZERO,
+                        BigDecimal.ZERO
+                );
+
+        ContractFileManager manager =
+                new ContractFileManager();
+
+        manager.saveContract(contract);
+
+        System.out.println("Lease contract saved.");
+    }
+
+    public void adminLogin() {
+
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.println("Enter password:");
+
+        String password = scanner.nextLine();
+
+        if (password.equals("iqra123")) {
+
+            showContracts();
+        } else {
+
+            System.out.println("Wrong password.");
+        }
+    }
+
+    public void showContracts() {
+
+        try {
+
+            BufferedReader reader =
+                    new BufferedReader(
+                            new FileReader(
+                                    "src/main/resources/contracts.txt"
+                            )
+                    );
+
+            String line;
+
+            while ((line = reader.readLine()) != null) {
+
+                System.out.println(line);
+            }
+
+            reader.close();
+
+        } catch (IOException e) {
+
+            e.printStackTrace();
+        }
+    }
+
+    private void init() {
+        DealershipFileManager fileManager = new DealershipFileManager();
+        dealership = fileManager.getDealership();
 
     }
 }

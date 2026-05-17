@@ -1,6 +1,8 @@
 package org.example;
 
-public class Contract {
+import java.math.BigDecimal;
+
+public abstract class Contract {
     private String date;
     private String customerName;
     private String customerEmail;
@@ -44,7 +46,7 @@ public class Contract {
     public void setVehicleSold(Vehicle vehicleSold) {
         this.vehicleSold = vehicleSold;
     }
-    public abstract double getTotalPrice();
+    public abstract BigDecimal getTotalPrice();
 
-    public abstract double getMonthlyPayment();
+    public abstract BigDecimal getMonthlyPayment();
 }

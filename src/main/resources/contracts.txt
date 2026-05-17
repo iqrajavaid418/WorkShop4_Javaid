@@ -1,0 +1,3 @@
+SALE|2025-05-15|John Doe|john@email.com|12345|Toyota Camry
+LEASE|2025-05-16|Sarah Smith|sarah@email.com|67890|Honda Civic
+

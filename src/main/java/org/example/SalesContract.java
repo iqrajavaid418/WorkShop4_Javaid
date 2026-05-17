@@ -1,6 +1,7 @@
 package org.example;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 
 public class SalesContract extends Contract {
     private boolean finance;
@@ -19,7 +20,10 @@ public void setFinance(boolean finance){
     @Override
     public BigDecimal getTotalPrice() {
 
-        BigDecimal price = getVehicleSold().getPrice();
+        BigDecimal price =
+                BigDecimal.valueOf(
+                        getVehicleSold().getPrice()
+                );
 
         BigDecimal salesTax =
                 price.multiply(BigDecimal.valueOf(0.05));
@@ -44,9 +48,32 @@ public void setFinance(boolean finance){
                 .add(recordingFee)
                 .add(processingFee);
     }
-
     @Override
     public BigDecimal getMonthlyPayment() {
-        return BigDecimal.ZERO;
+
+        if (!finance) {
+
+            return BigDecimal.ZERO;
+        }
+
+        BigDecimal totalPrice = getTotalPrice();
+
+        int months;
+
+        if (totalPrice.compareTo(BigDecimal.valueOf(10000)) >= 0) {
+
+            months = 48;
+
+        }
+        else {
+
+            months = 24;
+        }
+
+        return totalPrice.divide(
+                BigDecimal.valueOf(36),
+                2,
+                java.math.RoundingMode.HALF_UP
+        );
     }
 }

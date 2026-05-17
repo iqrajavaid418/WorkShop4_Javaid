@@ -5,6 +5,36 @@ import java.io.IOException;
 
 public class ContractFileManager {
     public void saveContract(Contract contract) {
+        String line = "";
+        if (contract instanceof SalesContract) {
+            line = "SALE|"
+                    + contract.getDate() + "|"
+                    + contract.getCustomerName() + "|"
+                    + contract.getCustomerEmail() + "|"
+                    + contract.getVehicleSold().getVin() + "|"
+                    + contract.getVehicleSold().getYear() + "|"
+                    + contract.getVehicleSold().getMake() + "|"
+                    + contract.getVehicleSold().getModel();
+            SalesContract sales =
+                    (SalesContract) contract;
+
+            System.out.println("Saving sales contract");
+
+        }
+        else if (contract instanceof LeaseContract) {
+            line = "LEASE|"
+                    + contract.getDate() + "|"
+                    + contract.getCustomerName() + "|"
+                    + contract.getCustomerEmail() + "|"
+                    + contract.getVehicleSold().getVin() + "|"
+                    + contract.getVehicleSold().getYear() + "|"
+                    + contract.getVehicleSold().getMake() + "|"
+                    + contract.getVehicleSold().getModel();
+            LeaseContract lease =
+                    (LeaseContract) contract;
+
+            System.out.println("Saving lease contract");
+        }
         try {
 
             BufferedWriter writer =
@@ -15,7 +45,7 @@ public class ContractFileManager {
                             )
                     );
 
-            writer.write("TEST CONTRACT");
+            writer.write(line);
 
             writer.newLine();
 
@@ -24,22 +54,6 @@ public class ContractFileManager {
         }
         catch (IOException e) {
             e.printStackTrace();
-        }
-
-        if (contract instanceof SalesContract) {
-
-            SalesContract sales =
-                    (SalesContract) contract;
-
-            System.out.println("Saving sales contract");
-
-        }
-        else if (contract instanceof LeaseContract) {
-
-            LeaseContract lease =
-                    (LeaseContract) contract;
-
-            System.out.println("Saving lease contract");
         }
     }
 }
